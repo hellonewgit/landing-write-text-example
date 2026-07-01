@@ -1,0 +1,11 @@
+{
+  "name": "letter-assistant",
+  "version": "1.0.0",
+  "description": "Помощник по письму — генерация деловых писем через DeepSeek API",
+  "scripts": {
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "openai": "^4.77.0"
+  }
+}

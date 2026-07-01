@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Помощник по письму — генератор деловых писем</title>
+  <meta name="description"
+    content="Сервис для генерации деловых писем и ответов клиентам через AI. Введите суть, выберите тон — получите готовый текст.">
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <span class="header__logo">Помощник по письму</span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">Письма, которые приятно получать</h1>
+        <p class="hero__subtitle">
+          Опишите суть — AI сформулирует готовое деловое письмо или ответ клиенту
+          в нужном тоне.
+        </p>
+        <a href="#widget" class="hero__cta">Собрать письмо</a>
+      </div>
+    </section>
+
+    <section class="steps">
+      <div class="container">
+        <div class="steps__grid">
+          <div class="steps__card">
+            <div class="steps__number">1</div>
+            <h3 class="steps__title">Опишите суть</h3>
+            <p class="steps__desc">Кратко напишите, о чём письмо или на что отвечаете</p>
+          </div>
+          <div class="steps__card">
+            <div class="steps__number">2</div>
+            <h3 class="steps__title">Выберите тон</h3>
+            <p class="steps__desc">Формальный, дружелюбный или нейтральный</p>
+          </div>
+          <div class="steps__card">
+            <div class="steps__number">3</div>
+            <h3 class="steps__title">Укажите тип</h3>
+            <p class="steps__desc">Новое письмо или ответ клиенту</p>
+          </div>
+          <div class="steps__card">
+            <div class="steps__number">4</div>
+            <h3 class="steps__title">Получите текст</h3>
+            <p class="steps__desc">Готовое письмо можно скопировать в один клик</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="examples">
+      <div class="container">
+        <h2 class="examples__title">Примеры писем</h2>
+        <div class="examples__grid">
+          <div class="examples__card">
+            <span class="examples__tag">Ответ клиенту · Формальный</span>
+            <p class="examples__text">Уважаемый клиент, благодарим за обращение. Мы рассмотрели вашу заявку и приняли
+              решение о возврате средств за заказ №1234. Перевод будет выполнен в течение трёх рабочих дней.</p>
+          </div>
+          <div class="examples__card">
+            <span class="examples__tag">Новое письмо · Дружелюбный</span>
+            <p class="examples__text">Здравствуйте! Рад сообщить, что наш новый тариф уже доступен. Он включает
+              расширенную поддержку и увеличенный лимит запросов — будет удобно, если команда растёт.</p>
+          </div>
+          <div class="examples__card">
+            <span class="examples__tag">Ответ клиенту · Нейтральный</span>
+            <p class="examples__text">Добрый день. Подтверждаем получение вашего письма от 15 января. Вопрос передан в
+              технический отдел, ответ ожидается в течение 24 часов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="widget" id="widget">
+      <div class="container">
+        <div class="widget__card">
+          <h2 class="widget__title">Генератор письма</h2>
+
+          <form id="letter-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="topic">Суть письма</label>
+              <textarea class="form-textarea" id="topic" name="topic"
+                placeholder="Например: клиент просит вернуть деньги за заказ №1234, доставка задержалась на неделю"
+                maxlength="2000" required></textarea>
+              <p class="form-error" id="topic-error"></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tone">Тон письма</label>
+              <select class="form-select" id="tone" name="tone">
+                <option value="formal">Формальный</option>
+                <option value="friendly">Дружелюбный</option>
+                <option value="neutral">Нейтральный</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Тип письма</span>
+              <div class="form-radios">
+                <label class="form-radio">
+                  <input type="radio" name="type" value="new" checked>
+                  Новое письмо
+                </label>
+                <label class="form-radio">
+                  <input type="radio" name="type" value="reply">
+                  Ответ клиенту
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="form-submit" id="submit-btn">
+              Собрать письмо
+            </button>
+          </form>
+
+          <div class="loading" id="loading">
+            <div class="loading__spinner"></div>
+            <p>Генерируем письмо…</p>
+          </div>
+
+          <div class="error-banner" id="error-banner"></div>
+
+          <div class="result" id="result">
+            <div class="result__header">
+              <h3 class="result__title">Готовое письмо</h3>
+              <button class="result__copy" id="copy-btn" type="button">Скопировать</button>
+            </div>
+            <div class="result__text" id="result-text"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div class="container">
+        <h2 class="cta-final__title">Готовы написать письмо?</h2>
+        <p class="cta-final__subtitle">Это бесплатно — просто опишите суть.</p>
+        <a href="#widget" class="cta-final__btn">Собрать письмо</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Помощник по письму © 2026</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+
+</html>
